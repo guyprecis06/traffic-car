@@ -1,4 +1,6 @@
 let wGround = 200
+
+
 let hGround = 600
 
 
@@ -13,7 +15,7 @@ let initialSpeed = 10
 let speed = initialSpeed
 
 let score = 0
-let scoreCard = document.querySelector('.score-wrapper span')
+let scoreCard = document.querySelector('.hud-score')
 let carColors = ['red', 'rgb(77, 136, 67)', 'rgb(4, 23, 189)', 'rgb(255, 0, 93)', 'rgb(255, 221, 0)', 'orangered']
 let position = 'left'
 let xCar = (wGround - wTrace) / 2
@@ -24,10 +26,12 @@ let topCarDanger = 0;
 let positionCarDanger = 'left'
 let time = 0
 let gameOver = false
+let initialDelayDone = false
 
 let gameOverCard = document.querySelector('.game-over')
+let finalScoreCard = document.getElementById('final-score')
 
-let buttonRefresh = document.querySelector('button')
+let buttonRefresh = document.querySelector('.restart-btn')
 
 function move(direction){
     if(direction == 'left' && position === 'right'){
@@ -44,6 +48,12 @@ function move(direction){
 }
 
 function run(){
+    if(!initialDelayDone){
+        if(!gameOver){
+            requestAnimationFrame(run)
+        }
+        return
+    }
     if(topCarDanger <= hGround - hCar){
         topCarDanger = topCarDanger + speed
         carDanger.style.top = topCarDanger + "px"
@@ -71,27 +81,83 @@ if(gameOver == false){
 function checkCollision(){
     if(  topCarDanger > (hGround - 2 * hCar - yCar ) && topCarDanger< (hGround - yCar) && position == positionCarDanger){
         gameOver = true
+        finalScoreCard.textContent = score.toString()
         gameOverCard.classList.remove('disappear')
+        document.querySelector('.road').classList.add('game-over-paused')
         
     }
 }
 
+function restartGame(){
+    window.location.reload();
+}
+
+document.body.addEventListener("keydown",e=>{
+    if(e.code === 'ArrowLeft' || e.code === 'ArrowRight'){
+        e.preventDefault();
+        if(!gameOver){
+            if(e.code === 'ArrowLeft') move('left');
+            if(e.code === 'ArrowRight') move('right');
+        }
+    }
+});
+
 document.body.addEventListener("keypress",e=>{
-    if(!gameOver){
-        if(e.code == 'KeyA'){
-        move('left')
-    }
-        if(e.code == 'KeyS'){
-            move('right')
+    if(e.code === "Space"){
+        e.preventDefault();
+        if(gameOver){
+            restartGame();
         }
     }
-    else{
-        if(e.code == "Space"){
-            window.navigation.reload(     )
-        }
-    }
-    
+});
+
+buttonRefresh.addEventListener('click',()=>{
+    restartGame();
 })
+
+const initialPos = Math.random() < 0.5 ? 'left' : 'right'
+position = initialPos
+if (initialPos === 'left') {
+    car.classList.add('car-left')
+    car.classList.remove('car-right')
+} else {
+    car.classList.add('car-right')
+    car.classList.remove('car-left')
+}
+
+topCarDanger = -hCar
+carDanger.style.top = topCarDanger + "px"
+
+setTimeout(() => {
+    initialDelayDone = true
+    topCarDanger = 0
+    carDanger.style.top = "0px"
+
+    const enemyPos = position === 'left' ? 'right' : 'left'
+    positionCarDanger = enemyPos
+    if (enemyPos === 'left') {
+        carDanger.classList.add('car-left')
+        carDanger.classList.remove('car-right')
+    } else {
+        carDanger.classList.add('car-right')
+        carDanger.classList.remove('car-left')
+    }
+}, 2500)
+
+const btnLeft = document.querySelector('.touch-left')
+const btnRight = document.querySelector('.touch-right')
+
+function handleTouch(direction){
+    return (e) => {
+        e.preventDefault()
+        if(!gameOver){
+            move(direction)
+        }
+    }
+}
+
+btnLeft.addEventListener('pointerdown', handleTouch('left'))
+btnRight.addEventListener('pointerdown', handleTouch('right'))
 
 requestAnimationFrame(run)
 
@@ -112,12 +178,6 @@ function getRandomPositionCarDanger(){
     }
     
 }
-
-buttonRefresh.addEventListener('click',()=>{
-    window.location.reload();
-})
-
-
 
 
 // service worker registering

@@ -12,8 +12,11 @@
     <link rel="icon" href="./icons/icon-192.png">
 </head>
 <body>
-    <div class="score-wrapper">Score : <span>0</span></div>
-    <div class="wrapper">
+    <div class="score-wrapper">
+        <span class="hud-label">SCORE</span>
+        <span class="hud-score">0</span>
+    </div>
+    <div class="game-container">
         <div class="road">
             <div class="white_traces"></div>
             <div class="white_traces"></div>
@@ -28,21 +31,48 @@
             <div class="white_traces"></div>
             <div class="white_traces"></div>
             <div class="original-car car car-left">
+                <div class="car-part glass windshield"></div>
+                <div class="car-part glass rear-window"></div>
+                <div class="car-part glass side-window side-left"></div>
+                <div class="car-part glass side-window side-right"></div>
+                <div class="car-part light headlight left"></div>
+                <div class="car-part light headlight right"></div>
+                <div class="car-part light taillight left"></div>
+                <div class="car-part light taillight right"></div>
+                <div class="car-part mirror left"></div>
+                <div class="car-part mirror right"></div>
                 <div class="tire tire1"></div>
                 <div class="tire tire2"></div>
                 <div class="tire tire3"></div>
                 <div class="tire tire4"></div>
             </div>
             <div class="car car-left other-car">
+                <div class="car-part glass windshield"></div>
+                <div class="car-part glass rear-window"></div>
+                <div class="car-part glass side-window side-left"></div>
+                <div class="car-part glass side-window side-right"></div>
+                <div class="car-part light headlight left"></div>
+                <div class="car-part light headlight right"></div>
+                <div class="car-part light taillight left"></div>
+                <div class="car-part light taillight right"></div>
+                <div class="car-part mirror left"></div>
+                <div class="car-part mirror right"></div>
                 <div class="tire tire1"></div>
                 <div class="tire tire2"></div>
                 <div class="tire tire3"></div>
                 <div class="tire tire4"></div>
             </div>
         </div>
+        <div class="touch-controls">
+            <button class="touch-btn touch-left" aria-label="Déplacer à gauche">&#9664;</button>
+            <button class="touch-btn touch-right" aria-label="Déplacer à droite">&#9654;</button>
+        </div>
         <div class="game-over disappear">
-            <p>GAME OVER</p>
-            <button><span>&#8635;</span></button>
+            <div class="game-over-panel">
+                <h1 class="game-over-title">GAME OVER</h1>
+                <div class="game-over-score">Score final : <span id="final-score">0</span></div>
+                <button class="restart-btn"><span>&#8635;</span> PLAY AGAIN</button>
+            </div>
         </div>
     </div>
     <script src="script.js"></script>
