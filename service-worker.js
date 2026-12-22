@@ -1,4 +1,4 @@
-const CACHE_NAME = "traffic-car-v2";
+const CACHE_NAME = "traffic-car-v3";
 
 const FILES_TO_CACHE = [
   "./",
